@@ -1,0 +1,21 @@
+{
+  "load_seconds": 0.00591816590167582,
+  "version": "3.12.12",
+  "static": {
+    "pairs": 405791,
+    "query_seconds": 1.1258522088173777,
+    "export_seconds": 0.09108741604723036
+  },
+  "strict": {
+    "pairs": 244786,
+    "query_seconds": 1.0270471670664847,
+    "export_seconds": 0.05410470813512802
+  },
+  "day": {
+    "pairs": 54120,
+    "query_seconds": 0.8175942921079695,
+    "export_seconds": 0.011317165801301599
+  },
+  "events": 59835,
+  "parse_seconds": 0.03003795794211328
+}
