@@ -21,29 +21,26 @@ also appear in the hand-checked fixture for users 19–24.
 
 ## Reproduce
 
-Use the repository's isolated local services. Set `POSTGRES_PASSWORD` and
-`NEO4J_PASSWORD` in the environment. The default loopback ports are 15432
-and 17687, configurable through `TGL_PG_PORT` and `TGL_BOLT_PORT`.
-
-Run from the repository root with normalized events and experiment 01's
-Python reference exports. Substitute the corresponding paths if needed.
-Keep the output root separate from experiment 01.
+From the repository root, activate the Python 3.12 environment from
+[experiment 01](../README.md#reproduce) and install the PostgreSQL driver.
+The integration target uses the small manual fixture. Either full target
+loads CollegeMsg and compares all three exports for each engine against
+the Python reference. The benchmark includes that check before timing.
 
 ```sh
-set -e
-events=.artifacts/events.csv
-reference=.artifacts/01/python
-out=.artifacts/02
-python -m unittest optimizations.test_extrema
-for engine in postgres neo4j; do
-    python -m optimizations.run --events "$events" --out "$out" --engine "$engine"
-    python -m bench.compare --expected "$reference" --actual "$out/$engine" --variants strict day
-    python -m bench.compare --expected "$reference/strict.csv" --actual "$out/$engine/extrema.csv"
-done
-for engine in neo4j postgres; do
-    python -m optimizations.benchmark --events "$events" --out "$out" --engine "$engine"
-done
+python -m pip install -r requirements-extrema.txt
+make extrema-integration
+make extrema-verify
+make extrema-benchmark
 ```
+
+All commands run Neo4j and PostgreSQL in turn in disposable Compose
+projects. They generate passwords locally. The default loopback ports
+are 17687 and 15432, configurable with `TGL_BOLT_PORT` and `TGL_PG_PORT`.
+Run one command per checkout at a time. Find results under
+`.artifacts/extrema-<mode>/<engine>/` and the bounded-wait analysis in
+`.artifacts/extrema-<mode>/bounds.json`. A successful run writes
+`success.json` in the output root after both containers have been removed.
 
 The PostgreSQL adapter uses temporary tables scoped to one connection and
 includes statistics collection in the build. Neo4j reuses the event graph

@@ -32,3 +32,16 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Compare Neo4j exports with the reference pairs
         run: make integration
+
+  extrema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: fixtures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-extrema.txt
+      - name: Compare raw events and extrema on both engines
+        run: make extrema-integration
