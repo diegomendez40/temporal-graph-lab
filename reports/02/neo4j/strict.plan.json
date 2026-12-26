@@ -1,0 +1,120 @@
+{
+  "query": "MATCH (a:User)-[x:MESSAGE]->(b:User)-[y:MESSAGE]->(c:User)\nWHERE a <> b AND b <> c AND a <> c AND x.ts < y.ts\nWITH DISTINCT a.id AS src, c.id AS dst\nRETURN count(*) AS pairs",
+  "plan": {
+    "operator": "ProduceResults",
+    "rows": 1,
+    "db_hits": 0,
+    "children": [
+      {
+        "operator": "EagerAggregation",
+        "rows": 1,
+        "db_hits": 0,
+        "children": [
+          {
+            "operator": "Distinct",
+            "rows": 244786,
+            "db_hits": 0,
+            "children": [
+              {
+                "operator": "Filter",
+                "rows": 3809198,
+                "db_hits": 0,
+                "children": [
+                  {
+                    "operator": "NodeHashJoin",
+                    "rows": 9115913,
+                    "db_hits": 0,
+                    "children": [
+                      {
+                        "operator": "CacheProperties",
+                        "rows": 59835,
+                        "db_hits": 119670,
+                        "children": [
+                          {
+                            "operator": "Filter",
+                            "rows": 59835,
+                            "db_hits": 59835,
+                            "children": [
+                              {
+                                "operator": "Expand(All)",
+                                "rows": 59835,
+                                "db_hits": 72911,
+                                "children": [
+                                  {
+                                    "operator": "NodeByLabelScan",
+                                    "rows": 1899,
+                                    "db_hits": 1900,
+                                    "children": [],
+                                    "estimated_rows": 1899.0
+                                  }
+                                ],
+                                "estimated_rows": 59835.0
+                              }
+                            ],
+                            "estimated_rows": 53851.5
+                          }
+                        ],
+                        "estimated_rows": 53851.5
+                      },
+                      {
+                        "operator": "CacheProperties",
+                        "rows": 59835,
+                        "db_hits": 59835,
+                        "children": [
+                          {
+                            "operator": "Filter",
+                            "rows": 59835,
+                            "db_hits": 0,
+                            "children": [
+                              {
+                                "operator": "Expand(All)",
+                                "rows": 59835,
+                                "db_hits": 72911,
+                                "children": [
+                                  {
+                                    "operator": "CacheProperties",
+                                    "rows": 1899,
+                                    "db_hits": 1899,
+                                    "children": [
+                                      {
+                                        "operator": "NodeByLabelScan",
+                                        "rows": 1899,
+                                        "db_hits": 1900,
+                                        "children": [],
+                                        "estimated_rows": 1899.0
+                                      }
+                                    ],
+                                    "estimated_rows": 1899.0
+                                  }
+                                ],
+                                "estimated_rows": 59835.0
+                              }
+                            ],
+                            "estimated_rows": 59835.0
+                          }
+                        ],
+                        "estimated_rows": 59835.0
+                      }
+                    ],
+                    "memory_bytes": 8584928,
+                    "estimated_rows": 1527111.1386255925
+                  }
+                ],
+                "estimated_rows": 408196.8073546209
+              }
+            ],
+            "memory_bytes": 29622416,
+            "estimated_rows": 387786.96698688983
+          }
+        ],
+        "memory_bytes": 24,
+        "estimated_rows": 1.0
+      }
+    ],
+    "memory_bytes": 0,
+    "global_memory_bytes": 38207448,
+    "estimated_rows": 1.0,
+    "runtime": "SLOTTED",
+    "planner": "COST"
+  }
+}

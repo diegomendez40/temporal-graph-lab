@@ -1,0 +1,193 @@
+{
+  "engine": "postgres",
+  "events_sha256": "e9e50283d6f4860ff1a55fbdff951925bf7212df7bbbd449ea3de95f990dbd02",
+  "pairs": 244786,
+  "warmups_per_variant": 2,
+  "repeats_per_variant": 10,
+  "samples": [
+    {
+      "phase": "warmup",
+      "round": 1,
+      "variant": "strict",
+      "seconds": 0.9362016660161316,
+      "pairs": 244786
+    },
+    {
+      "phase": "warmup",
+      "round": 1,
+      "variant": "extrema",
+      "seconds": 0.14894666685722768,
+      "pairs": 244786
+    },
+    {
+      "phase": "warmup",
+      "round": 2,
+      "variant": "extrema",
+      "seconds": 0.15056295786052942,
+      "pairs": 244786
+    },
+    {
+      "phase": "warmup",
+      "round": 2,
+      "variant": "strict",
+      "seconds": 0.9437376249115914,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 1,
+      "variant": "strict",
+      "seconds": 0.9402714159805328,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 1,
+      "variant": "extrema",
+      "seconds": 0.15656875004060566,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 2,
+      "variant": "extrema",
+      "seconds": 0.15755062503740191,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 2,
+      "variant": "strict",
+      "seconds": 1.0230384168680757,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 3,
+      "variant": "strict",
+      "seconds": 0.9862979580648243,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 3,
+      "variant": "extrema",
+      "seconds": 0.15899741696193814,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 4,
+      "variant": "extrema",
+      "seconds": 0.15573729202151299,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 4,
+      "variant": "strict",
+      "seconds": 0.9763045420404524,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 5,
+      "variant": "strict",
+      "seconds": 0.9507319158874452,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 5,
+      "variant": "extrema",
+      "seconds": 0.1695973330643028,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 6,
+      "variant": "extrema",
+      "seconds": 0.16444441606290638,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 6,
+      "variant": "strict",
+      "seconds": 1.0056954168248922,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 7,
+      "variant": "strict",
+      "seconds": 0.9844643748365343,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 7,
+      "variant": "extrema",
+      "seconds": 0.15968958311714232,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 8,
+      "variant": "extrema",
+      "seconds": 0.1620058750268072,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 8,
+      "variant": "strict",
+      "seconds": 0.9660881669260561,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 9,
+      "variant": "strict",
+      "seconds": 0.9306379167828709,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 9,
+      "variant": "extrema",
+      "seconds": 0.14810962486080825,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 10,
+      "variant": "extrema",
+      "seconds": 0.15235450002364814,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 10,
+      "variant": "strict",
+      "seconds": 0.9641886248718947,
+      "pairs": 244786
+    }
+  ],
+  "complete": true,
+  "version": "17.12",
+  "events": 59835,
+  "links": 20296,
+  "load_or_verify_seconds": 0.09361258405260742,
+  "build_seconds": 0.025405250024050474,
+  "strict": {
+    "median_seconds": 0.9711963544832543,
+    "mad_seconds": 0.017783021088689566,
+    "witnesses": 3809198
+  },
+  "extrema": {
+    "median_seconds": 0.15827402099967003,
+    "mad_seconds": 0.003134291502647102,
+    "witnesses": 385460
+  }
+}

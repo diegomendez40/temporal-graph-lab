@@ -1,0 +1,80 @@
+{
+  "query": "\nMATCH (a:User)-[x:EXTREMA {run_id:$token}]->(b:User)-[y:EXTREMA {run_id:$token}]->(c:User)\nWHERE a <> b AND b <> c AND a <> c AND x.first_ts < y.last_ts\nWITH DISTINCT a.id AS src, c.id AS dst RETURN count(*) AS pairs",
+  "plan": {
+    "operator": "ProduceResults",
+    "rows": 1,
+    "db_hits": 0,
+    "children": [
+      {
+        "operator": "EagerAggregation",
+        "rows": 1,
+        "db_hits": 0,
+        "children": [
+          {
+            "operator": "Distinct",
+            "rows": 244786,
+            "db_hits": 770920,
+            "children": [
+              {
+                "operator": "Filter",
+                "rows": 385460,
+                "db_hits": 1848418,
+                "children": [
+                  {
+                    "operator": "Expand(All)",
+                    "rows": 744395,
+                    "db_hits": 851821,
+                    "children": [
+                      {
+                        "operator": "CacheProperties",
+                        "rows": 20296,
+                        "db_hits": 20296,
+                        "children": [
+                          {
+                            "operator": "Filter",
+                            "rows": 20296,
+                            "db_hits": 40592,
+                            "children": [
+                              {
+                                "operator": "Expand(All)",
+                                "rows": 20296,
+                                "db_hits": 37501,
+                                "children": [
+                                  {
+                                    "operator": "NodeByLabelScan",
+                                    "rows": 1899,
+                                    "db_hits": 1900,
+                                    "children": [],
+                                    "estimated_rows": 1899.0
+                                  }
+                                ],
+                                "estimated_rows": 20296.0
+                              }
+                            ],
+                            "estimated_rows": 913.3200000000002
+                          }
+                        ],
+                        "estimated_rows": 913.3200000000002
+                      }
+                    ],
+                    "estimated_rows": 9761.317914691945
+                  }
+                ],
+                "estimated_rows": 117.41401253687205
+              }
+            ],
+            "memory_bytes": 29622416,
+            "estimated_rows": 111.54331191002844
+          }
+        ],
+        "memory_bytes": 24,
+        "estimated_rows": 1.0
+      }
+    ],
+    "memory_bytes": 0,
+    "global_memory_bytes": 29622504,
+    "estimated_rows": 1.0,
+    "runtime": "SLOTTED",
+    "planner": "COST"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "earliest_to_latest": 28865,
+  "any_extreme_witness": 40729,
+  "day": 54120,
+  "interval_candidates": 104621,
+  "needs_further_check": 63892,
+  "true_inside_gap": 13391,
+  "false_inside_gap": 50501
+}

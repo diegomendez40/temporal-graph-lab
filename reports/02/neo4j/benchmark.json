@@ -1,0 +1,193 @@
+{
+  "engine": "neo4j",
+  "events_sha256": "e9e50283d6f4860ff1a55fbdff951925bf7212df7bbbd449ea3de95f990dbd02",
+  "pairs": 244786,
+  "warmups_per_variant": 2,
+  "repeats_per_variant": 10,
+  "samples": [
+    {
+      "phase": "warmup",
+      "round": 1,
+      "variant": "strict",
+      "seconds": 1.4348837500438094,
+      "pairs": 244786
+    },
+    {
+      "phase": "warmup",
+      "round": 1,
+      "variant": "extrema",
+      "seconds": 0.692205041879788,
+      "pairs": 244786
+    },
+    {
+      "phase": "warmup",
+      "round": 2,
+      "variant": "extrema",
+      "seconds": 0.5538485411088914,
+      "pairs": 244786
+    },
+    {
+      "phase": "warmup",
+      "round": 2,
+      "variant": "strict",
+      "seconds": 1.2581253750249743,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 1,
+      "variant": "strict",
+      "seconds": 1.299444834003225,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 1,
+      "variant": "extrema",
+      "seconds": 0.6136864998843521,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 2,
+      "variant": "extrema",
+      "seconds": 0.6464995420537889,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 2,
+      "variant": "strict",
+      "seconds": 1.2221464158501476,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 3,
+      "variant": "strict",
+      "seconds": 1.2281727909576148,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 3,
+      "variant": "extrema",
+      "seconds": 0.5443462908733636,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 4,
+      "variant": "extrema",
+      "seconds": 0.6400834999512881,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 4,
+      "variant": "strict",
+      "seconds": 1.259075541049242,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 5,
+      "variant": "strict",
+      "seconds": 1.236224165884778,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 5,
+      "variant": "extrema",
+      "seconds": 0.5617367920931429,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 6,
+      "variant": "extrema",
+      "seconds": 0.6237568331416696,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 6,
+      "variant": "strict",
+      "seconds": 1.2129446249455214,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 7,
+      "variant": "strict",
+      "seconds": 1.26197679201141,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 7,
+      "variant": "extrema",
+      "seconds": 0.5542669170536101,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 8,
+      "variant": "extrema",
+      "seconds": 0.6185902499128133,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 8,
+      "variant": "strict",
+      "seconds": 1.291016209172085,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 9,
+      "variant": "strict",
+      "seconds": 1.2447632080875337,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 9,
+      "variant": "extrema",
+      "seconds": 0.5676032910123467,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 10,
+      "variant": "extrema",
+      "seconds": 0.6493133751209825,
+      "pairs": 244786
+    },
+    {
+      "phase": "measure",
+      "round": 10,
+      "variant": "strict",
+      "seconds": 1.26617162511684,
+      "pairs": 244786
+    }
+  ],
+  "complete": true,
+  "version": "Neo4j/2026.05.0",
+  "events": 59835,
+  "links": 20296,
+  "load_or_verify_seconds": 0.7554061249829829,
+  "build_seconds": 0.3094999168533832,
+  "strict": {
+    "median_seconds": 1.2519193745683879,
+    "mad_seconds": 0.019720896147191525,
+    "witnesses": 3809198
+  },
+  "extrema": {
+    "median_seconds": 0.6161383748985827,
+    "mad_seconds": 0.03176808368880302,
+    "witnesses": 385460
+  }
+}
