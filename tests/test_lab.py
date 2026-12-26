@@ -3,9 +3,11 @@
 import os
 import subprocess
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from bench.lab import database
+from bench.lab import checked_run, database
 
 
 class ProjectTests(unittest.TestCase):
@@ -21,3 +23,16 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(up[:6], down[:6])
         self.assertEqual(down[6:], ["down", "-v"])
         self.assertNotIn(os.environ["NEO4J_PASSWORD"], up)
+
+    def test_failed_checks_invalidate_previous_success(self):
+        with TemporaryDirectory() as tmp, patch("bench.lab.CACHE", Path(tmp)):
+            with patch("bench.lab.fixtures"), checked_run("verify") as output:
+                marker = output / "success.json"
+                self.assertFalse(marker.exists())
+            self.assertTrue(marker.exists())
+            failure = subprocess.CalledProcessError(1, ["unittest"])
+            with patch("bench.lab.fixtures", side_effect=failure):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    with checked_run("verify"):
+                        self.fail("experiment ran after a failing test")
+            self.assertFalse(marker.exists())

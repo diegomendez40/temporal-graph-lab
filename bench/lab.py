@@ -55,11 +55,25 @@ def sources(output, small):
     return events
 
 
-def experiment(mode):
-    small = mode == "integration"
-    output = CACHE / mode
+def fixtures():
+    for directory in ("reference", "tests"):
+        run("unittest", "discover", "-s", directory)
+
+
+@contextmanager
+def checked_run(name):
+    """Only mark success after checks, measurements and database cleanup."""
+    output = CACHE / name
     output.mkdir(parents=True, exist_ok=True)
-    (output / "success.json").unlink(missing_ok=True)
+    marker = output / "success.json"
+    marker.unlink(missing_ok=True)
+    fixtures()
+    yield output
+    marker.write_text(json.dumps({"completed": name}) + "\n")
+
+
+def experiment(mode, output):
+    small = mode == "integration"
     events = sources(output, small)
     with database("graph", "compose.neo4j.yaml", "NEO4J_PASSWORD"):
         extra = ["--skip-profile"] if small else []
@@ -71,10 +85,14 @@ def experiment(mode):
             run("unittest", "cypher.test_run")
         if mode == "benchmark":
             run("bench.counts", "--out", output)
-    (output / "success.json").write_text(json.dumps({"completed": mode}) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("integration", "verify", "benchmark"))
-    experiment(parser.parse_args().mode)
+    parser.add_argument("mode", choices=("fixtures", "integration", "verify", "benchmark"))
+    mode = parser.parse_args().mode
+    if mode == "fixtures":
+        fixtures()
+    else:
+        with checked_run(mode) as output:
+            experiment(mode, output)
