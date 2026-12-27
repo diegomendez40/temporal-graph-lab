@@ -1,0 +1,65 @@
+{
+  "events_sha256": "e9e50283d6f4860ff1a55fbdff951925bf7212df7bbbd449ea3de95f990dbd02",
+  "events": 59835,
+  "users": 1899,
+  "python": "3.12.12",
+  "duckdb": "2.0.1",
+  "neo4j": "Neo4j/2026.05.0",
+  "neo4j_driver": "6.4.1",
+  "python_strict": {
+    "pairs": 244786,
+    "missing": 0,
+    "extra": 0,
+    "sha256": "32c73af9757c1e2fa0d6c7659131f6a474c0970ab0e575fbc566b8cb712e2d87"
+  },
+  "duckdb_vs_neo4j": {
+    "strict-1.csv": {
+      "pairs": 244786,
+      "missing": 0,
+      "extra": 0,
+      "sha256": "32c73af9757c1e2fa0d6c7659131f6a474c0970ab0e575fbc566b8cb712e2d87"
+    },
+    "ties-1.csv": {
+      "pairs": 244790,
+      "missing": 0,
+      "extra": 0,
+      "sha256": "32c81782738ee0d78f84ea31d3d59290bbadbeb553e2e1ec5c1a02c67d092c42"
+    },
+    "strict-60.csv": {
+      "pairs": 244703,
+      "missing": 0,
+      "extra": 0,
+      "sha256": "1f7ab6da27bc1690008af07635491df53cdec12fb734cafc11052e979a82e6fd"
+    },
+    "ties-60.csv": {
+      "pairs": 244838,
+      "missing": 0,
+      "extra": 0,
+      "sha256": "bca98cf100561a8b55743e7f925d96e6861cf44e94c232eb39ff4a70b76fbc0d"
+    },
+    "strict-3600.csv": {
+      "pairs": 243083,
+      "missing": 0,
+      "extra": 0,
+      "sha256": "67e248a244c4c0cbbaa6f21f1bc1339c024fbe8ca2b922686d725ba950d5f5e3"
+    },
+    "ties-3600.csv": {
+      "pairs": 247063,
+      "missing": 0,
+      "extra": 0,
+      "sha256": "5e2ffc44fbc6d5bb9ecb1cddf3baefed1bbce8b5d6145af85b5aebd3a63a12b1"
+    },
+    "strict-86400.csv": {
+      "pairs": 236358,
+      "missing": 0,
+      "extra": 0,
+      "sha256": "265a6cd3b60248a83e2d73d67b25cba65c4017bfa4f386065a3595ea6364ddf1"
+    },
+    "ties-86400.csv": {
+      "pairs": 256814,
+      "missing": 0,
+      "extra": 0,
+      "sha256": "2992b8be4497fd4a9219e240d26d3a6fa4e34fde847b63492b941a25059b5aac"
+    }
+  }
+}
