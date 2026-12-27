@@ -1,0 +1,109 @@
+{
+  "operator": "ProduceResults",
+  "rows": 1,
+  "db_hits": 0,
+  "children": [
+    {
+      "operator": "EagerAggregation",
+      "rows": 1,
+      "db_hits": 0,
+      "children": [
+        {
+          "operator": "Distinct",
+          "rows": 405791,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "Filter",
+              "rows": 8645647,
+              "db_hits": 0,
+              "children": [
+                {
+                  "operator": "NodeHashJoin",
+                  "rows": 9115913,
+                  "db_hits": 0,
+                  "children": [
+                    {
+                      "operator": "CacheProperties",
+                      "rows": 59835,
+                      "db_hits": 59835,
+                      "children": [
+                        {
+                          "operator": "Filter",
+                          "rows": 59835,
+                          "db_hits": 59835,
+                          "children": [
+                            {
+                              "operator": "Expand(All)",
+                              "rows": 59835,
+                              "db_hits": 68348,
+                              "children": [
+                                {
+                                  "operator": "NodeByLabelScan",
+                                  "rows": 1899,
+                                  "db_hits": 1900,
+                                  "children": [],
+                                  "estimated_rows": 1899.0
+                                }
+                              ],
+                              "estimated_rows": 59835.0
+                            }
+                          ],
+                          "estimated_rows": 53851.5
+                        }
+                      ],
+                      "estimated_rows": 53851.5
+                    },
+                    {
+                      "operator": "Filter",
+                      "rows": 59835,
+                      "db_hits": 0,
+                      "children": [
+                        {
+                          "operator": "Expand(All)",
+                          "rows": 59835,
+                          "db_hits": 68348,
+                          "children": [
+                            {
+                              "operator": "CacheProperties",
+                              "rows": 1899,
+                              "db_hits": 1899,
+                              "children": [
+                                {
+                                  "operator": "NodeByLabelScan",
+                                  "rows": 1899,
+                                  "db_hits": 1900,
+                                  "children": [],
+                                  "estimated_rows": 1899.0
+                                }
+                              ],
+                              "estimated_rows": 1899.0
+                            }
+                          ],
+                          "estimated_rows": 59835.0
+                        }
+                      ],
+                      "estimated_rows": 59835.0
+                    }
+                  ],
+                  "memory_bytes": 7148888,
+                  "estimated_rows": 1527111.1386255925
+                }
+              ],
+              "estimated_rows": 1360656.024515403
+            }
+          ],
+          "memory_bytes": 50531448,
+          "estimated_rows": 1292623.2232896327
+        }
+      ],
+      "memory_bytes": 24,
+      "estimated_rows": 1.0
+    }
+  ],
+  "memory_bytes": 0,
+  "global_memory_bytes": 57680440,
+  "estimated_rows": 1.0,
+  "runtime": "SLOTTED",
+  "planner": "COST"
+}
