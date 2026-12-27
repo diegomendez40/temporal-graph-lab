@@ -3,3 +3,7 @@ PYTHON ?= python3
 
 fixtures integration verify benchmark:
 	$(PYTHON) -m bench.lab $@
+
+.PHONY: extrema-integration extrema-verify extrema-benchmark
+extrema-integration extrema-verify extrema-benchmark:
+	$(PYTHON) -m optimizations.experiment $(@:extrema-%=%)

@@ -1,0 +1,60 @@
+{
+  "version": "17.12",
+  "events": 59835,
+  "links": 20296,
+  "load_or_verify_seconds": 0.08976454101502895,
+  "build_seconds": 0.02248816704377532,
+  "events_sha256": "e9e50283d6f4860ff1a55fbdff951925bf7212df7bbbd449ea3de95f990dbd02",
+  "counterexample": [
+    {
+      "first_leg": [
+        0,
+        100000,
+        200000
+      ],
+      "second_leg": [
+        100001
+      ],
+      "strict": true,
+      "day": true,
+      "extrema": true
+    },
+    {
+      "first_leg": [
+        0,
+        5000,
+        200000
+      ],
+      "second_leg": [
+        100001
+      ],
+      "strict": true,
+      "day": false,
+      "extrema": true
+    }
+  ],
+  "strict": {
+    "pairs": 244786,
+    "query_fetch_write_seconds": 1.2062767909374088,
+    "sha256": "32c73af9757c1e2fa0d6c7659131f6a474c0970ab0e575fbc566b8cb712e2d87"
+  },
+  "day": {
+    "pairs": 54120,
+    "query_fetch_write_seconds": 0.5102487080730498,
+    "sha256": "9a4e36fcd9665c2300b7ed8f5e535fd27530188c40c9e01dccd9e73ad2997697"
+  },
+  "extrema": {
+    "pairs": 244786,
+    "query_fetch_write_seconds": 0.3128271249588579,
+    "sha256": "32c73af9757c1e2fa0d6c7659131f6a474c0970ab0e575fbc566b8cb712e2d87"
+  },
+  "comparison": {
+    "equal": true,
+    "expected": 244786,
+    "actual": 244786,
+    "missing": 0,
+    "extra": 0,
+    "missing_sample": [],
+    "extra_sample": []
+  }
+}

@@ -18,6 +18,15 @@ The clock has one-second resolution. Equal timestamps cannot establish strict or
 
 [Read the experiment report](reports/01.md) · [Inspect the hand-worked cases](tests/fixtures/README.md)
 
+## Experiment 02 · When can we discard most timestamps?
+
+A pair of extrema per directed link is sufficient for strict two-hop
+reachability. Keeping both extrema and the event count still loses
+information about bounded waits. Compare raw events with summaries in
+PostgreSQL and Neo4j, including the cost of building the summaries.
+
+[Proof, counterexample and commands](optimizations/README.md) · [Measured trade-offs](reports/02.md)
+
 ## Reproduce
 
 Use Python 3.12 and Make. Start with the small offline tests. They use only the standard library.
