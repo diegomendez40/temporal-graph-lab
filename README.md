@@ -27,6 +27,15 @@ PostgreSQL and Neo4j, including the cost of building the summaries.
 
 [Proof, counterexample and commands](optimizations/README.md) · [Measured trade-offs](reports/02.md)
 
+## Experiment 06 · What if only the date survives?
+
+If two messages share a UTC day, requiring a later day can discard a real
+sequence. Allowing a tie can also admit messages sent in reverse order.
+On CollegeMsg these policies disagree on **20,456 endpoint pairs** at day
+resolution. DuckDB and Neo4j agree on every pair at all four resolutions.
+
+[Error curves, boundary cases and reproduction](reports/06.md) · [DuckDB query](resolution/membership.sql) · [Cypher query](resolution/membership.cypher)
+
 ## Reproduce
 
 Use Python 3.12 and Make. Start with the small offline tests. They use only the standard library.

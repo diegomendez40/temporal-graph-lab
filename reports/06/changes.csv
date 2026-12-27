@@ -1,0 +1,5 @@
+seconds,static_pairs,strict_pairs,ties_pairs,strict_lost,strict_added,ties_lost,ties_added,original_ties,added_by_rounding
+1,405791,244786,244790,0,0,0,4,4,0
+60,405791,244703,244838,83,0,0,52,4,48
+3600,405791,243083,247063,1703,0,0,2277,4,2273
+86400,405791,236358,256814,8428,0,0,12028,4,12024

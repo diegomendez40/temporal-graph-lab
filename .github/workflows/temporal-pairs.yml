@@ -45,3 +45,18 @@ jobs:
       - run: python -m pip install -r requirements-extrema.txt
       - name: Compare raw events and extrema on both engines
         run: make extrema-integration
+
+  resolution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: fixtures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-resolution.txt
+      - name: Verify bucket boundaries and tie policies in DuckDB and Neo4j
+        run: make resolution-integration
+      - name: Rebuild the published curves from the summary
+        run: python -m resolution.plot reports/06/changes.csv | diff -u reports/06/curves.svg -
